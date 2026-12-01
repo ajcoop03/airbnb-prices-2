@@ -8,7 +8,7 @@ def is_shared_bath(text):
     """
     if pd.isna(text):
         return 0
-    return int('Shared' in text)
+    return int('shared' in text.lower())
 
 
 def add_features(df):
