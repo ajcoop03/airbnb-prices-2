@@ -15,7 +15,6 @@ FIGURE_PATH = PROJECT_DIR / 'outputs' / 'price_by_room_type.png'
 def main():
     # 1. load
     df = load_raw_data(RAW_PATH)
-    n_raw = len(df)
     print(f'Loaded {len(df)} listings from data/raw')
 
     # 2. clean prices (Person A)
