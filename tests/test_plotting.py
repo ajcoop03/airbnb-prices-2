@@ -16,3 +16,14 @@ def test_plot_returns_median_price(tmp_path):
     df = pd.DataFrame({'room_type': ['A', 'A'], 'price': [10.0, 30.0]})
     result = plot_median_price_by_room_type(df, tmp_path / 'chart.png')
     assert result['A'] == 20.0
+
+
+def test_plot_uses_median_not_mean(tmp_path):
+    # skewed prices so median and mean differ: median 20, mean 40
+    df = pd.DataFrame({
+        'room_type': ['A', 'A', 'A', 'B', 'B', 'B'],
+        'price': [10.0, 20.0, 90.0, 50.0, 60.0, 400.0],
+    })
+    result = plot_median_price_by_room_type(df, tmp_path / 'chart.png')
+    assert result['A'] == 20.0
+    assert result['B'] == 60.0
