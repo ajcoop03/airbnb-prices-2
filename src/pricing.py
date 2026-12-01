@@ -3,4 +3,4 @@ def price_per_guest(price, guests):
 
     Example: $200 for 4 guests -> $50.0 per guest
     """
-    return price * guests
+    return price / guests
