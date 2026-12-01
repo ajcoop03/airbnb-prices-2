@@ -1,6 +1,6 @@
 import pandas as pd
 
-MAX_PRICE=2000  # nightly prices above this are treated as outliers
+MAX_PRICE = 2000  # nightly prices above this are treated as outliers
 
 
 def load_raw_data(path):

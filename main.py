@@ -1,10 +1,9 @@
-import os
 from pathlib import Path
 
 from src.cleaning import clean_prices, load_raw_data
-from src.pricing import price_per_guest
 from src.features import add_features
 from src.plotting import plot_median_price_by_room_type
+from src.pricing import price_per_guest
 
 # build file paths starting from the folder this script is in
 PROJECT_DIR = Path(__file__).parent
@@ -17,7 +16,7 @@ def main():
     # 1. load
     df = load_raw_data(RAW_PATH)
     n_raw = len(df)
-    print(f"Loaded {len(df)} listings from data/raw")
+    print(f'Loaded {len(df)} listings from data/raw')
 
     # 2. clean prices (Person A)
     df = clean_prices(df)
@@ -32,9 +31,9 @@ def main():
     print(f'Median price per guest: ${df["price_per_guest"].median():.0f}')
 
     # save the clean data
-    PROCESSED_PATH.parent.mkdir(exist_ok = True)
+    PROCESSED_PATH.parent.mkdir(exist_ok=True)
     df.to_csv(PROCESSED_PATH, index=False)
-    print(f'Saved clean data to data/processed')
+    print('Saved clean data to data/processed')
 
     # 5. chart (Person D)
     FIGURE_PATH.parent.mkdir(exist_ok=True)
