@@ -7,7 +7,8 @@ This project cleans Chicago Airbnb listings, adds a few useful columns, prints a
 ## Team
 
 <!-- Add one line for yourself directly below this comment: Name (@github-username): Issue # -->
-Adam Cooper (@ajcoop03): Issue #1
+- Adam Cooper (@ajcoop03): Issue #1
+- Yash Ahlawat(@yahlawat): Issue #2
 - Alex Miller (@alexmiller2363): Issue #4
 - Vojtech Naar (@vojtechnaar): Issue #3
 
