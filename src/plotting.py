@@ -6,7 +6,7 @@ def plot_median_price_by_room_type(df, save_path):
 
     Example: prices of 10, 20 and 90 -> median of 20.0
     """
-    prices = df.groupby('room_type')['price'].mean().sort_values()
+    prices = df.groupby('room_type')['price'].median().sort_values()
 
     fig, ax = plt.subplots(figsize=(6, 4))
     prices.plot.barh(ax=ax, color='purple')
