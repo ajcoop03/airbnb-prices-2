@@ -14,7 +14,7 @@ def clean_prices(df):
     Example: '$90.00' -> 90.0 and '$1,250.00' -> 1250.0
     """
     df = df.copy()  # don't change the original DataFrame
-    df['price'] = df['price'].str.replace('$', '')
+    df['price'] = df['price'].str.replace('$', '').str.replace(',', '')
     df['price'] = pd.to_numeric(df['price'], errors='coerce')
     df = df.dropna(subset=['price'])
     return df[df['price'] <= MAX_PRICE]

@@ -23,3 +23,14 @@ def test_clean_prices_drops_missing_prices():
     df = pd.DataFrame({'price': ['$90.00', None]})
     result = clean_prices(df)
     assert len(result) == 1
+
+
+def test_clean_prices_handles_thousands_comma():
+    # arrange
+    df = pd.DataFrame({'price': ['$1,250.00']})
+
+    # act
+    result = clean_prices(df)
+
+    # assert
+    assert list(result['price']) == [1250.0]
